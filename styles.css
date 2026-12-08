@@ -1336,11 +1336,14 @@ h3 {
 }
 
 .about-page-visual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 16px);
   margin-block: 36px;
 }
 
 .about-page-visual img {
-  height: clamp(300px, 50vw, 560px);
+  height: clamp(150px, 22vw, 260px);
 }
 
 .experience-badge {
