@@ -105,6 +105,87 @@ if (galleryGrid) {
       import: "default",
     }),
   ).sort(([left], [right]) => left.localeCompare(right, undefined, { numeric: true }));
+  const customerPhotos = Object.entries(
+    import.meta.glob(["./gallery-images/*.jpg", "./gallery-images/*.png"], {
+      eager: true,
+      query: "?url",
+      import: "default",
+    }),
+  ).sort(([left], [right]) => left.localeCompare(right, undefined, { numeric: true }));
+  const customerPhotoDetails = {
+    "bed-inspiration.png": {
+      alt: "Modern upholstered bed with blue bedding and a dark quilted headboard.",
+      caption: "Upholstered Bed Inspiration",
+    },
+    "custom-headboard.png": {
+      alt: "Tan padded headboard framed in dark wood, shown during installation.",
+      caption: "Custom Padded Headboard",
+    },
+    "custom-storage-bed.png": {
+      alt: "Custom bedroom storage unit with a cushioned top, shown during installation.",
+      caption: "Custom Storage Bed in Progress",
+    },
+    "headboard-detail.png": {
+      alt: "Close view of a tan upholstered headboard with a dark wood frame.",
+      caption: "Headboard Craftsmanship",
+    },
+    "gold-upholstered-bed.png": {
+      alt: "Custom bed with gold upholstery and a geometric padded headboard.",
+      caption: "Gold Upholstered Bed",
+    },
+    "upholstered-wall-panels.png": {
+      alt: "Handcrafted rose-colored upholstered wall panels displayed outside the workshop.",
+      caption: "Custom Upholstered Wall Panels",
+    },
+    "pink-corner-sofa-delivery.jpg": {
+      alt: "Pink upholstered corner sofa wrapped for delivery.",
+      caption: "Pink Corner Sofa - Ready for Delivery",
+    },
+    "pink-sectional-sofa.jpg": {
+      alt: "Finished pink upholstered sectional sofa in the workshop.",
+      caption: "Pink Corner Sofa",
+    },
+    "pink-sectional-sofa-detail.jpg": {
+      alt: "Pink upholstered sectional sofa viewed from above.",
+      caption: "Pink Sectional - Detail",
+    },
+    "gray-loveseat.jpg": {
+      alt: "Gray upholstered loveseat with vertical channel tufting.",
+      caption: "Gray Upholstered Loveseat",
+    },
+    "gray-sofa-bed.jpg": {
+      alt: "Gray upholstered sofa bed with an extended chaise.",
+      caption: "Gray Sofa Bed",
+    },
+    "gray-sofa-and-loveseat.jpg": {
+      alt: "Matching gray upholstered sofa and loveseat set.",
+      caption: "Gray Sofa and Loveseat Set",
+    },
+    "gray-sofa-set.jpg": {
+      alt: "Contemporary gray sofa set with gold-finish legs.",
+      caption: "Contemporary Gray Sofa Set",
+    },
+    "gray-sofa-and-chairs-showroom.jpg": {
+      alt: "Gray sofa and armchairs displayed in a furniture showroom.",
+      caption: "Gray Sofa and Chairs Showroom",
+    },
+    "gray-living-room-set.jpg": {
+      alt: "Gray living-room sofa set arranged in a bright showroom.",
+      caption: "Complete Living Room Set",
+    },
+    "brown-quilted-sectional.jpg": {
+      alt: "Brown quilted L-shaped sectional sofa with a matching ottoman.",
+      caption: "Brown Quilted Corner Sofa",
+    },
+    "gray-sectional-console.jpg": {
+      alt: "Gray sectional sofa with built-in cup holders and console seating.",
+      caption: "Gray Sectional with Console",
+    },
+    "gray-modular-sectional.jpg": {
+      alt: "Gray U-shaped modular sectional with integrated armrest consoles.",
+      caption: "Gray Modular Sectional",
+    },
+  };
   const bedPhotos = new Set([
     "image copy 20",
     "image copy 21",
@@ -160,10 +241,31 @@ if (galleryGrid) {
     galleryGrid.append(item);
   });
 
+  customerPhotos.forEach(([path, imageUrl]) => {
+    const fileName = path.split("/").pop();
+    const details = customerPhotoDetails[fileName];
+    const item = document.createElement("figure");
+    item.className = "gallery-item";
+
+    const image = document.createElement("img");
+    image.src = imageUrl;
+    image.alt = details.alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    const caption = document.createElement("figcaption");
+    caption.textContent = details.caption;
+    item.append(image, caption);
+    galleryGrid.append(item);
+  });
+
   const videoTitles = [
     "Workshop Story: Living Room Sofa Upholstery",
     "Workshop Story: Custom Bed & Recliner Crafting",
     "Workshop Story: Handcrafted Dining Chairs & Table Setup",
+    "Workshop Showcase: Gray Sectional Sofa",
+    "Brown Recliner Comfort Demonstration",
+    "Brown Sofa Upholstery Finish",
   ];
 
   collectionVideoSources.forEach((source, index) => {
@@ -184,7 +286,7 @@ if (galleryGrid) {
   });
 
   if (galleryStatus) {
-    galleryStatus.textContent = `${photos.length} furniture photos and ${collectionVideoSources.length} videos.`;
+    galleryStatus.textContent = `${photos.length + customerPhotos.length} furniture photos and ${collectionVideoSources.length} videos.`;
   }
 }
 
@@ -336,23 +438,11 @@ if (productGrid) {
     const copy = document.createElement("div");
     copy.className = "product-copy";
 
-    const tag = document.createElement("span");
-    tag.className = "product-tag";
-    tag.textContent = categoryLabels[category];
-
     const title = document.createElement("h3");
     title.textContent = titleText;
 
-    const details = document.createElement("p");
-    details.className = "product-details";
-    details.textContent = "Custom dimensions, fabric choices, high-density foam & solid wood frame.";
-
     const meta = document.createElement("div");
     meta.className = "meta-row";
-
-    const price = document.createElement("span");
-    price.className = "price";
-    price.textContent = "Workshop Direct";
 
     const metaButtons = document.createElement("div");
     metaButtons.className = "meta-buttons";
@@ -372,8 +462,8 @@ if (productGrid) {
     enquiry.textContent = "Enquire";
 
     metaButtons.append(waBtn, enquiry);
-    meta.append(price, metaButtons);
-    copy.append(tag, title, details, meta);
+    meta.append(metaButtons);
+    copy.append(title, meta);
     card.append(imageWrap, copy);
     productGrid.append(card);
 
